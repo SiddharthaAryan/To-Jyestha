@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#150a19">
+<title>For Jyestha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#150a19;
+  --ink2:#2c0f2c;
+  --rose:#ff5c85;
+  --rose-lt:#ff92ad;
+  --gold:#ffc861;
+  --cream:#fff6ef;
+  --muted:#c9a6c4;
+  --line:rgba(255,246,239,.16);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;margin:0;overscroll-behavior:none;}
+body{
+  background:
+    radial-gradient(120% 80% at 18% 8%, rgba(255,92,133,.20), transparent 60%),
+    radial-gradient(100% 70% at 85% 92%, rgba(255,200,97,.14), transparent 58%),
+    linear-gradient(175deg, var(--ink) 0%, var(--ink2) 100%);
+  background-attachment:fixed;
+  color:var(--cream);
+  font-family:'Outfit',-apple-system,BlinkMacSystemFont,sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  touch-action:manipulation;
+}
+
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.spark{position:absolute;border-radius:50%;background:var(--cream);animation:tw 4s ease-in-out infinite;}
+@keyframes tw{0%,100%{opacity:.12;transform:scale(.8);}50%{opacity:.75;transform:scale(1.2);}}
+
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none;}
+
+#deck{position:relative;z-index:2;min-height:100vh;min-height:100dvh;}
+.screen{
+  position:absolute;inset:0;
+  display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(26px + var(--safe-t)) 20px calc(26px + var(--safe-b));
+  text-align:center;
+}
+.screen.on{display:flex;}
+.screen.in{animation:sIn .6s cubic-bezier(.22,.9,.25,1) both;}
+.screen.out{animation:sOut .5s cubic-bezier(.5,0,.75,0) both;}
+@keyframes sIn{from{opacity:0;transform:translateX(60px) scale(.98);}to{opacity:1;transform:none;}}
+@keyframes sOut{from{opacity:1;transform:none;}to{opacity:0;transform:translateX(-50px) scale(.98);}}
+
+.eyebrow{
+  font-weight:800;font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+h1{
+  font-family:'Fraunces',Georgia,serif;font-weight:900;
+  font-size:clamp(34px,9.5vw,64px);line-height:1.03;letter-spacing:-.025em;
+  margin:0;
+}
+h1 em{
+  font-style:italic;
+  background:linear-gradient(100deg,var(--rose) 0%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--muted);font-size:16px;font-weight:400;line-height:1.55;max-width:380px;margin:16px auto 0;}
+
+/* ---------- FACE ---------- */
+.faceBox{width:min(52vw,190px);height:min(52vw,190px);margin:18px auto 14px;}
+.faceBox svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 44px rgba(255,92,133,.34));}
+
+/* ---------- BUTTONS ---------- */
+.arena{position:relative;width:100%;max-width:430px;height:180px;margin-top:2px;}
+.btn{
+  position:absolute;top:56px;border:0;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;letter-spacing:.02em;
+  padding:18px 46px;border-radius:100px;
+  will-change:transform;touch-action:none;
+}
+#yes{
+  right:50%;margin-right:8px;
+  background:linear-gradient(135deg,var(--rose-lt),var(--rose));
+  color:#2a0a18;box-shadow:0 14px 34px rgba(255,92,133,.5);
+  animation:beat 1.9s ease-in-out infinite;
+}
+@keyframes beat{0%,100%{box-shadow:0 14px 34px rgba(255,92,133,.5);}50%{box-shadow:0 14px 54px rgba(255,92,133,.85);}}
+#yes:active{filter:brightness(1.1);}
+#no{
+  left:50%;margin-left:8px;
+  background:rgba(255,246,239,.06);color:var(--muted);
+  border:1.5px solid var(--line);
+}
+.hint{margin-top:0;font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;min-height:20px;}
+
+/* ---------- FORM ---------- */
+.field{width:100%;max-width:330px;margin:28px auto 0;text-align:left;}
+.flabel{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+input[type=date],input[type=time]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;padding:17px 18px;border-radius:16px;
+  border:1.5px solid var(--line);background:rgba(255,246,239,.07);
+  color:var(--cream);font-family:'Outfit',sans-serif;font-size:17px;font-weight:600;
+  color-scheme:dark;outline:none;min-height:56px;text-align:left;
+}
+input:focus{border-color:var(--rose);background:rgba(255,246,239,.11);}
+.reply{
+  margin:22px auto 0;max-width:360px;
+  font-family:'Fraunces',serif;font-weight:900;font-style:italic;font-size:clamp(19px,5vw,25px);
+  line-height:1.3;color:var(--rose-lt);
+  opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease;
+}
+.reply.show{opacity:1;transform:none;}
+.go{
+  margin-top:28px;border:0;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-weight:800;font-size:17px;
+  padding:17px 40px;border-radius:100px;color:#2a0a18;
+  background:linear-gradient(135deg,var(--rose-lt),var(--rose));
+  box-shadow:0 12px 30px rgba(255,92,133,.45);
+  transition:opacity .3s,transform .2s;min-height:56px;
+}
+.go:disabled{opacity:.28;box-shadow:none;cursor:default;}
+.go:active:not(:disabled){transform:scale(.97);}
+.ghost{
+  margin-top:26px;border:1.5px solid var(--line);background:transparent;color:var(--cream);
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;padding:15px 34px;
+  border-radius:100px;cursor:pointer;min-height:52px;
+}
+.ghost:active{border-color:var(--rose);color:var(--rose-lt);}
+
+/* ---------- NOTE ---------- */
+.note{
+  width:100%;max-width:520px;text-align:left;
+  border:1.5px solid var(--line);border-radius:24px;padding:26px 22px;
+  background:rgba(255,246,239,.05);
+}
+.note p{
+  font-family:'Fraunces',serif;font-weight:700;font-size:clamp(17px,4.3vw,21px);
+  line-height:1.5;margin:0 0 14px;letter-spacing:-.01em;min-height:1.5em;
+}
+.note p:last-child{margin-bottom:0;}
+.sig{font-style:italic;font-weight:900;color:var(--gold);}
+.cursor::after{content:'';display:inline-block;width:3px;height:.95em;background:var(--rose);
+  vertical-align:-.12em;margin-left:3px;animation:cb .75s steps(1) infinite;}
+@keyframes cb{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+.veil{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
+.veil.show{opacity:1;transform:none;}
+
+/* ---------- COUNTDOWN ---------- */
+.cdWrap{width:100%;max-width:560px;}
+.cdMeta{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.cdWhen{
+  font-family:'Fraunces',serif;font-weight:900;font-size:clamp(19px,5vw,28px);
+  line-height:1.2;margin-bottom:22px;letter-spacing:-.02em;
+}
+.cdGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.cdCell{
+  border:1.5px solid var(--line);border-radius:18px;padding:14px 2px 11px;
+  background:linear-gradient(180deg,rgba(255,92,133,.12),rgba(255,200,97,.04));
+}
+.cdNum{
+  font-family:'Fraunces',serif;font-weight:900;
+  font-size:clamp(28px,9vw,52px);line-height:1;letter-spacing:-.045em;
+  background:linear-gradient(160deg,var(--cream),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  font-variant-numeric:tabular-nums;
+}
+.cdLab{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
+
+/* ---------- CLOSING ---------- */
+.big{
+  font-family:'Fraunces',serif;font-weight:900;font-style:italic;
+  font-size:clamp(48px,15vw,140px);line-height:.98;letter-spacing:-.045em;
+  background:linear-gradient(105deg,var(--cream) 8%,var(--gold) 38%,var(--rose) 68%,var(--cream) 100%);
+  background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shim 6s linear infinite;min-height:1.1em;
+}
+@keyframes shim{to{background-position:240% center;}}
+.closeSub{margin-top:28px;font-size:13px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity 1s ease;}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="fx"></canvas>
+
+<div id="deck">
+
+  <!-- 1 · ASK -->
+  <section class="screen on" id="ask">
+    <div class="eyebrow">A question for you</div>
+    <h1>Jyestha, will you go<br>on a <em>date</em> with me?</h1>
+
+    <div class="faceBox">
+      <svg id="faceSvg" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="skin" cx="34%" cy="28%" r="78%">
+            <stop offset="0%" stop-color="#ffe9c9"/>
+            <stop offset="52%" stop-color="#ffc861"/>
+            <stop offset="100%" stop-color="#f0864f"/>
+          </radialGradient>
+          <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff5c85" stop-opacity=".85"/>
+            <stop offset="100%" stop-color="#ff5c85" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g id="faceG">
+          <circle cx="100" cy="100" r="88" fill="url(#skin)"/>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="2"/>
+          <ellipse id="blushL" cx="52" cy="120" rx="21" ry="13" fill="url(#blush)" opacity="0"/>
+          <ellipse id="blushR" cx="148" cy="120" rx="21" ry="13" fill="url(#blush)" opacity="0"/>
+          <path id="browL" d="M50 60 Q68 52 84 59" stroke="#3d1424" stroke-width="6" stroke-linecap="round" fill="none" opacity="0"/>
+          <path id="browR" d="M116 59 Q132 52 150 60" stroke="#3d1424" stroke-width="6" stroke-linecap="round" fill="none" opacity="0"/>
+          <ellipse id="wL" cx="68" cy="86" rx="13" ry="16" fill="#3d1424"/>
+          <circle id="pL" cx="68" cy="86" r="5" fill="#fff6ef"/>
+          <ellipse id="wR" cx="132" cy="86" rx="13" ry="16" fill="#3d1424"/>
+          <circle id="pR" cx="132" cy="86" r="5" fill="#fff6ef"/>
+          <path id="mouth" d="M72 134 Q100 140 128 134" stroke="#3d1424" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path id="drop" d="M160 50 q8 13 0 18 a6.5 6.5 0 0 1-8.5-4.5 q1-6 8.5-13.5z" fill="#8ecbff" opacity="0"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="arena" id="arena">
+      <button class="btn" id="yes" type="button">Yes</button>
+      <button class="btn" id="no" type="button">No</button>
+    </div>
+    <div class="hint" id="hint">go on… get closer</div>
+  </section>
+
+  <!-- 2 · CELEBRATE -->
+  <section class="screen" id="party">
+    <div class="eyebrow">She said yes</div>
+    <h1>She said <em>YES!</em></h1>
+    <div class="faceBox" style="margin-top:22px;">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g id="joyG">
+          <circle cx="100" cy="100" r="88" fill="url(#skin)"/>
+          <ellipse cx="50" cy="122" rx="23" ry="14" fill="url(#blush)" opacity=".95"/>
+          <ellipse cx="150" cy="122" rx="23" ry="14" fill="url(#blush)" opacity=".95"/>
+          <path d="M54 88 Q68 66 82 88" stroke="#3d1424" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M118 88 Q132 66 146 88" stroke="#3d1424" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M60 120 Q100 174 140 120 Z" fill="#3d1424"/>
+          <path d="M76 150 Q100 168 124 150 Q100 156 76 150 Z" fill="#ff5c85"/>
+        </g>
+      </svg>
+    </div>
+    <p class="sub">Jai is officially unwell. Give him one second to compose himself.</p>
+    <button class="go" id="toDate" type="button">Let's fix the date →</button>
+  </section>
+
+  <!-- 3 · DATE -->
+  <section class="screen" id="sDate">
+    <div class="eyebrow">Step one</div>
+    <h1>When should Jai<br>come <em>pick you up?</em></h1>
+    <div class="field">
+      <label class="flabel" for="dIn">Choose a date</label>
+      <input type="date" id="dIn">
+    </div>
+    <div class="reply" id="dMsg"></div>
+    <button class="go" id="toTime" type="button" disabled>Next →</button>
+  </section>
+
+  <!-- 4 · TIME -->
+  <section class="screen" id="sTime">
+    <div class="eyebrow">Step two</div>
+    <h1>And what time<br>will you <em>see him?</em></h1>
+    <div class="field">
+      <label class="flabel" for="tIn">Choose a time</label>
+      <input type="time" id="tIn">
+    </div>
+    <div class="reply" id="tMsg"></div>
+    <button class="go" id="toNote" type="button" disabled>Confirm booking →</button>
+  </section>
+
+  <!-- 5 · NOTE + COUNTDOWN -->
+  <section class="screen" id="sNote" style="justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+    <div style="margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;">
+      <div class="eyebrow">Booking confirmed</div>
+      <div class="note">
+        <p id="n1"></p>
+        <p id="n2"></p>
+        <p class="sig" id="n3"></p>
+      </div>
+      <div class="veil cdWrap" id="cdBlock" style="margin-top:34px;">
+        <div class="cdMeta">Counting down to</div>
+        <div class="cdWhen" id="cdWhen">—</div>
+        <div class="cdGrid">
+          <div class="cdCell"><div class="cdNum" id="cdD">00</div><div class="cdLab">Days</div></div>
+          <div class="cdCell"><div class="cdNum" id="cdH">00</div><div class="cdLab">Hours</div></div>
+          <div class="cdCell"><div class="cdNum" id="cdM">00</div><div class="cdLab">Mins</div></div>
+          <div class="cdCell"><div class="cdNum" id="cdS">00</div><div class="cdLab">Secs</div></div>
+        </div>
+      </div>
+      <div class="veil" id="contBlock">
+        <button class="ghost" id="toEnd" type="button">Continue →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · CLOSING -->
+  <section class="screen" id="closing">
+    <div class="big" id="bigLine"></div>
+    <div class="closeSub" id="closeSub">Jai is already counting</div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- ambient sky ---------- */
+var sky=document.getElementById('sky');
+for(var i=0;i<70;i++){
+  var s=document.createElement('div');
+  s.className='spark';
+  var sz=(Math.random()*2+1).toFixed(1);
+  s.style.width=sz+'px'; s.style.height=sz+'px';
+  s.style.left=(Math.random()*100)+'%';
+  s.style.top=(Math.random()*100)+'%';
+  s.style.animationDelay=(Math.random()*4)+'s';
+  sky.appendChild(s);
+}
+
+/* ---------- screen switching ---------- */
+var cur='ask';
+function show(id){
+  if(id===cur) return;
+  var a=document.getElementById(cur), b=document.getElementById(id);
+  a.classList.add('out');
+  b.classList.add('on','in');
+  window.setTimeout(function(){
+    a.classList.remove('on','out');
+    b.classList.remove('in');
+    cur=id;
+  },500);
+}
+
+/* ---------- typewriter ---------- */
+function type(el,text,speed,done){
+  el.textContent=''; el.classList.add('cursor');
+  var i=0;
+  (function step(){
+    if(i<=text.length){
+      el.textContent=text.slice(0,i); i++;
+      window.setTimeout(step,speed);
+    }else{
+      el.classList.remove('cursor');
+      if(done) done();
+    }
+  })();
+}
+
+/* =========================================================
+   ONE FACE — a single SVG, driven by a mood value
+   ========================================================= */
+var mouth=document.getElementById('mouth'),
+    pL=document.getElementById('pL'), pR=document.getElementById('pR'),
+    wL=document.getElementById('wL'), wR=document.getElementById('wR'),
+    bL=document.getElementById('browL'), bR=document.getElementById('browR'),
+    blL=document.getElementById('blushL'), blR=document.getElementById('blushR'),
+    drop=document.getElementById('drop'),
+    faceG=document.getElementById('faceG'),
+    faceSvg=document.getElementById('faceSvg');
+
+var mood=0, moodTarget=0;   // -1 = panic, +1 = delighted
+var px=null, py=null;
+
+function drawFace(){
+  var joy=Math.max(0,mood), worry=Math.max(0,-mood);
+
+  var c=134 + mood*24;
+  mouth.setAttribute('d','M72 134 Q100 '+c.toFixed(1)+' 128 134');
+  mouth.setAttribute('stroke-width',(8+joy*2).toFixed(1));
+
+  var ry=16 + worry*4 - joy*3.5;
+  wL.setAttribute('ry',ry.toFixed(1));
+  wR.setAttribute('ry',ry.toFixed(1));
+
+  bL.setAttribute('opacity',worry.toFixed(2));
+  bR.setAttribute('opacity',worry.toFixed(2));
+  drop.setAttribute('opacity',(worry*0.9).toFixed(2));
+  blL.setAttribute('opacity',joy.toFixed(2));
+  blR.setAttribute('opacity',joy.toFixed(2));
+
+  if(px!==null){
+    var r=faceSvg.getBoundingClientRect();
+    var cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var ang=Math.atan2(py-cy,px-cx);
+    var mag=Math.min(6,Math.hypot(px-cx,py-cy)/26);
+    var dx=Math.cos(ang)*mag, dy=Math.sin(ang)*mag;
+    pL.setAttribute('cx',(68+dx).toFixed(1));  pL.setAttribute('cy',(86+dy).toFixed(1));
+    pR.setAttribute('cx',(132+dx).toFixed(1)); pR.setAttribute('cy',(86+dy).toFixed(1));
+    var tilt=Math.max(-7,Math.min(7,(px-cx)/26));
+    var shake=worry>0.5 ? Math.sin(Date.now()/45)*2.2*worry : 0;
+    faceG.setAttribute('transform','rotate('+(tilt+shake).toFixed(2)+' 100 100)');
+  }
+}
+
+/* =========================================================
+   THE UNCATCHABLE "NO" — continuous physics, not teleporting
+   ========================================================= */
+var arena=document.getElementById('arena'),
+    noBtn=document.getElementById('no'),
+    yesBtn=document.getElementById('yes'),
+    hint=document.getElementById('hint');
+
+var nx=0, ny=0, vx=0, vy=0;
+
+function loop(){
+  var r=noBtn.getBoundingClientRect();
+  var bcx=r.left+r.width/2, bcy=r.top+r.height/2;
+
+  if(px!==null){
+    var dx=bcx-px, dy=bcy-py;
+    var d=Math.hypot(dx,dy)||1;
+    var reach=170;
+    if(d<reach){
+      var f=1-d/reach;
+      var push=f*f*44+7;
+      vx+=(dx/d)*push;
+      vy+=(dy/d)*push;
+      hint.textContent='"No" is out of service today';
+    }
+    var yr=yesBtn.getBoundingClientRect();
+    var dYes=Math.hypot(px-(yr.left+yr.width/2), py-(yr.top+yr.height/2));
+    if(d<200) moodTarget=-1;
+    else if(dYes<175) moodTarget=1;
+    else moodTarget=0;
+  }
+
+  vx*=0.80; vy*=0.80;
+  nx+=vx*0.34; ny+=vy*0.34;
+
+  /* stay inside the screen, bounce gently off the edges */
+  var a=arena.getBoundingClientRect();
+  var bw=noBtn.offsetWidth, bh=noBtn.offsetHeight;
+  var homeX=noBtn.offsetLeft, homeY=noBtn.offsetTop;
+  var minX=10-homeX, maxX=a.width-bw-10-homeX;
+  var topLimit=-(a.top)+14, botLimit=(window.innerHeight-bh-16)-a.top;
+  var minY=topLimit-homeY, maxY=botLimit-homeY;
+  if(nx<minX){nx=minX; vx=Math.abs(vx)*0.6;}
+  if(nx>maxX){nx=maxX; vx=-Math.abs(vx)*0.6;}
+  if(ny<minY){ny=minY; vy=Math.abs(vy)*0.6;}
+  if(ny>maxY){ny=maxY; vy=-Math.abs(vy)*0.6;}
+
+  if(px===null && Math.abs(vx)<0.5 && Math.abs(vy)<0.5){ nx*=0.96; ny*=0.96; }
+
+  noBtn.style.transform='translate('+nx.toFixed(1)+'px,'+ny.toFixed(1)+'px)';
+
+  mood+=(moodTarget-mood)*0.12;
+  drawFace();
+
+  window.requestAnimationFrame(loop);
+}
+window.requestAnimationFrame(loop);
+
+/* pointer tracking — mouse and iPhone touch */
+function setP(x,y){ px=x; py=y; }
+window.addEventListener('mousemove',function(e){ setP(e.clientX,e.clientY); },{passive:true});
+window.addEventListener('touchstart',function(e){ if(e.touches[0]) setP(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+window.addEventListener('touchmove', function(e){ if(e.touches[0]) setP(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+window.addEventListener('touchend',  function(){ window.setTimeout(function(){ px=null; py=null; moodTarget=0; },700); },{passive:true});
+
+/* "No" can never be pressed */
+['pointerdown','mousedown','touchstart','click'].forEach(function(ev){
+  noBtn.addEventListener(ev,function(e){
+    e.preventDefault(); e.stopPropagation();
+    vx+=(Math.random()-0.5)*110;
+    vy+=(Math.random()<0.5?-1:1)*80;
+    hint.textContent='nice try 😌';
+  },{passive:false});
+});
+
+/* ---------- YES ---------- */
+yesBtn.addEventListener('click',function(){
+  px=null; py=null;
+  showFireworks();
+  show('party');
+});
+
+/* =========================================================
+   FIREWORKS
+   ========================================================= */
+var cv=document.getElementById('fx'), ctx=cv.getContext('2d'), parts=[], alive=false;
+function sizeCv(){
+  var dpr=window.devicePixelRatio||1;
+  cv.width=window.innerWidth*dpr; cv.height=window.innerHeight*dpr;
+  cv.style.width=window.innerWidth+'px'; cv.style.height=window.innerHeight+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+sizeCv();
+window.addEventListener('resize',sizeCv);
+
+var PAL=['#ff5c85','#ffc861','#fff6ef','#ff92ad','#8ecbff','#a6f0c6'];
+function burst(x,y,n){
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2, sp=1.5+Math.random()*8.5;
+    parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:0.09,
+      life:50+Math.random()*55,age:0,s:1.5+Math.random()*4,
+      c:PAL[(Math.random()*PAL.length)|0],rot:Math.random()*6,vr:(Math.random()-0.5)*0.35,
+      sq:Math.random()>0.5});
+  }
+  if(!alive){ alive=true; anim(); }
+}
+function showFireworks(){
+  var w=window.innerWidth,h=window.innerHeight;
+  burst(w/2,h*0.42,150);
+  var k=0;
+  var t=window.setInterval(function(){
+    burst(60+Math.random()*(w-120), h*0.14+Math.random()*h*0.45, 95);
+    if(++k>=9) window.clearInterval(t);
+  },330);
+  if(navigator.vibrate) navigator.vibrate([18,60,18,60,45]);
+}
+function anim(){
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  parts=parts.filter(function(p){ return p.age<p.life; });
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];
+    p.age++; p.vy+=p.g; p.vx*=0.992; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    ctx.save();
+    ctx.globalAlpha=Math.max(0,1-p.age/p.life);
+    ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.c;
+    if(p.sq){ ctx.fillRect(-p.s,-p.s*0.5,p.s*2,p.s); }
+    else { ctx.beginPath(); ctx.arc(0,0,p.s,0,6.2832); ctx.fill(); }
+    ctx.restore();
+  }
+  if(parts.length){ window.requestAnimationFrame(anim); }
+  else { alive=false; ctx.clearRect(0,0,window.innerWidth,window.innerHeight); }
+}
+
+/* =========================================================
+   BOOKING
+   ========================================================= */
+var chosenDate=null, chosenTime=null;
+
+document.getElementById('toDate').addEventListener('click',function(){ show('sDate'); });
+
+var dIn=document.getElementById('dIn'), dMsg=document.getElementById('dMsg'), toTime=document.getElementById('toTime');
+var now=new Date();
+dIn.min=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+
+function onDate(){
+  if(!dIn.value) return;
+  chosenDate=dIn.value;
+  var d=new Date(dIn.value+'T00:00:00');
+  var pretty=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  dMsg.textContent=pretty+'? You know he wants to see you sooner…';
+  dMsg.classList.add('show');
+  toTime.disabled=false;
+}
+dIn.addEventListener('change',onDate);
+dIn.addEventListener('input',onDate);
+toTime.addEventListener('click',function(){ if(!toTime.disabled) show('sTime'); });
+
+var tIn=document.getElementById('tIn'), tMsg=document.getElementById('tMsg'), toNote=document.getElementById('toNote');
+function onTime(){
+  if(!tIn.value) return;
+  chosenTime=tIn.value;
+  var p=tIn.value.split(':'), d=new Date();
+  d.setHours(parseInt(p[0],10),parseInt(p[1],10),0,0);
+  var pretty=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  tMsg.textContent=pretty+'? He wants to see you like now now 😍';
+  tMsg.classList.add('show');
+  toNote.disabled=false;
+}
+tIn.addEventListener('change',onTime);
+tIn.addEventListener('input',onTime);
+
+toNote.addEventListener('click',function(){
+  if(toNote.disabled) return;
+  show('sNote');
+  window.setTimeout(runNote,620);
+});
+
+/* ---------- note + big countdown ---------- */
+var noteStarted=false;
+function runNote(){
+  if(noteStarted) return;
+  noteStarted=true;
+
+  var target=new Date(chosenDate+'T'+chosenTime+':00');
+
+  document.getElementById('cdWhen').textContent=
+    target.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+
+    ' · '+target.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+
+  function tick(){
+    var diff=target-new Date();
+    if(diff<0) diff=0;
+    document.getElementById('cdD').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+    document.getElementById('cdH').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+    document.getElementById('cdM').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+    document.getElementById('cdS').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');
+  }
+  tick();
+  window.setInterval(tick,1000);
+
+  type(document.getElementById('n1'),
+    "I, Siddhartha Aryan, am eternally thankful to Miss Jyestha Rai for signing up for a date with me.",24,
+    function(){
+      type(document.getElementById('n2'),
+        "I promise to not disappoint, and by God's grace, hope to keep getting future bookings.",24,
+        function(){
+          type(document.getElementById('n3'),"— Jai",70,function(){
+            document.getElementById('cdBlock').classList.add('show');
+            window.setTimeout(function(){
+              document.getElementById('contBlock').classList.add('show');
+            },500);
+          });
+        });
+    });
+}
+
+/* ---------- closing ---------- */
+document.getElementById('toEnd').addEventListener('click',function(){
+  show('closing');
+  window.setTimeout(function(){
+    type(document.getElementById('bigLine'),'See you there, Rasmalai!',62,function(){
+      document.getElementById('closeSub').style.opacity='1';
+      burst(window.innerWidth/2, window.innerHeight*0.5, 120);
+    });
+  },660);
+});
+
+})();
+</script>
+</body>
+</html>
